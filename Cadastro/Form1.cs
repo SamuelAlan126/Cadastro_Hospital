@@ -1,4 +1,4 @@
-using MySql.Data.MySqlClient;
+using Cadastro_de_Pacientes;
 
 namespace Cadastro
 {
@@ -18,33 +18,10 @@ namespace Cadastro
             cbxTipoSanguineo.Items.Add("AB+");
             cbxTipoSanguineo.Items.Add("O+");
             cbxTipoSanguineo.Items.Add("O-");
+            cbxTipodequadro.Items.Add("Leve");
+            cbxTipodequadro.Items.Add("Moderado");
+            cbxTipodequadro.Items.Add("Grave");
         }
-
-        private void btnCadastrar_Click(object sender, EventArgs e)
-        {
-            Paciente atleta = new Atleta();
-            atleta.Nome = txtNome.Text;
-            atleta.Nacionalidade = cbxTipodequadro.Text;
-            atleta.Modalidade = txtModalidade.Text;
-            atleta.Genero = cbxGenero.SelectedItem.ToString();
-            atleta.DataNascimento = data.Value.Date;
-            atleta.Idade = DateTime.Now.Year - atleta.DataNascimento.Year;
-            atleta.InformacoesMedicas.Altura = Convert.ToDouble(txtAltura.Text);
-            atleta.InformacoesMedicas.Peso = Convert.ToDouble(Peso.Text);
-            atleta.InformacoesMedicas.TipoSanguineo = cbxTipoSanguineo.SelectedItem.ToString();
-            atleta.InformacoesMedicas.Alergia = txtAlergias.Text;
-           
-
-            BancoDeDados.InserirAtleta(atleta);
-
-            MessageBox.Show("Atleta Cadastrado!");
-
-            txtAlergias.Text = txtAltura.Text = cbxTipodequadro.Text = txtNome.Text
-                = Peso.Text = string.Empty;
-            cbxGenero.SelectedIndex = cbxTipoSanguineo.SelectedIndex = -1;
-            data.Value = DateTime.Now;
-        }
-
         private void tabPage1_Click(object sender, EventArgs e)
         {
 
@@ -86,6 +63,43 @@ namespace Cadastro
         }
 
         private void LBLtiposanguíneo_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cbxTipodequadro_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtAlergias_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnCadastrar_Click_1(object sender, EventArgs e)
+        {
+            Paciente paciente = new Paciente();
+            paciente.Nome = txtNome.Text;
+            paciente.Genero = cbxGenero.SelectedItem.ToString();
+            paciente.DataNascimento = data.Value.Date;
+            paciente.Idade = DateTime.Now.Year - paciente.DataNascimento.Year;
+            paciente.InformacoesMedicas.Altura = Convert.ToDouble(txtAltura.Text);
+            paciente.InformacoesMedicas.Peso = Convert.ToDouble(Peso.Text);
+            paciente.InformacoesMedicas.TipoSanguineo = cbxTipoSanguineo.SelectedItem.ToString();
+            paciente.InformacoesMedicas.Alergia = txtAlergias.Text;
+
+            BancoDeDados.InserirPaciente(paciente);
+
+            MessageBox.Show("Paciente Cadastrado!");
+
+            txtAlergias.Text = txtAltura.Text = cbxTipodequadro.Text = txtNome.Text
+                = Peso.Text = string.Empty;
+            cbxGenero.SelectedIndex = cbxTipoSanguineo.SelectedIndex = -1;
+            data.Value = DateTime.Now;
+        }
+
+        private void btnatualizar_Click(object sender, EventArgs e)
         {
 
         }

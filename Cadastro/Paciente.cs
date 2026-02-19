@@ -5,9 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Cadastro_de_Atletas
+namespace Cadastro_de_Pacientes
 {
-    public class Atleta
+    public class Paciente
     {
         public int Id { get; set; }
         public string Nome { get; set; }
@@ -16,7 +16,7 @@ namespace Cadastro_de_Atletas
         public string Genero { get; set; } // M ou F
         public MedicalInfo InformacoesMedicas { get; set; }
 
-        public Atleta() //Quando eu crio um novo objeto do tipo Atleta
+        public Paciente() //Quando eu crio um novo objeto do tipo Atleta
         {
             InformacoesMedicas = new MedicalInfo();//Eu crio um novo objeto do tipo MedicalInfo
         }

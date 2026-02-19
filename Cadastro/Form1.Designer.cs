@@ -116,14 +116,17 @@
             // 
             // cbxTipodequadro
             // 
+            cbxTipodequadro.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxTipodequadro.FormattingEnabled = true;
             cbxTipodequadro.Location = new Point(261, 45);
             cbxTipodequadro.Name = "cbxTipodequadro";
             cbxTipodequadro.Size = new Size(121, 23);
             cbxTipodequadro.TabIndex = 9;
+            cbxTipodequadro.SelectedIndexChanged += cbxTipodequadro_SelectedIndexChanged;
             // 
             // cbxGenero
             // 
+            cbxGenero.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxGenero.FormattingEnabled = true;
             cbxGenero.Location = new Point(134, 45);
             cbxGenero.Name = "cbxGenero";
@@ -189,6 +192,7 @@
             btnCadastrar.TabIndex = 4;
             btnCadastrar.Text = "Cadastrar";
             btnCadastrar.UseVisualStyleBackColor = true;
+            btnCadastrar.Click += btnCadastrar_Click_1;
             // 
             // LBLinformaçõesM
             // 
@@ -234,6 +238,7 @@
             txtAlergias.Name = "txtAlergias";
             txtAlergias.Size = new Size(223, 77);
             txtAlergias.TabIndex = 7;
+            txtAlergias.TextChanged += txtAlergias_TextChanged;
             // 
             // LBLalergias
             // 
@@ -283,6 +288,7 @@
             // 
             // cbxTipoSanguineo
             // 
+            cbxTipoSanguineo.DropDownStyle = ComboBoxStyle.DropDownList;
             cbxTipoSanguineo.FormattingEnabled = true;
             cbxTipoSanguineo.Location = new Point(22, 36);
             cbxTipoSanguineo.Name = "cbxTipoSanguineo";
@@ -394,6 +400,7 @@
             btnatualizar.TabIndex = 1;
             btnatualizar.Text = "Atualizar";
             btnatualizar.UseVisualStyleBackColor = true;
+            btnatualizar.Click += btnatualizar_Click;
             // 
             // dataGridView1
             // 
